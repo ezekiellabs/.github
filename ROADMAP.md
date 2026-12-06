@@ -83,8 +83,20 @@ arrival because your sensors never populate the fields they key on.
 > 412 of 2,216 rules can never fire here. 180 need script-block logging.
 > 96 need file-create events you exclude in `sysmonconfig.xml:214`.
 
-**Status:** committed, not started. Promoted from the top of the queue now that
-`opseclint-core` has shipped.
+**Status:** in progress. auditd is built and merged on opseclint `main` as
+`opseclint --feasibility --sigma DIR --audit-rules PATH`, unreleased until the
+next version
+([opseclint#127](https://github.com/ezekiellabs/opseclint/pull/127), design
+note in `docs/design/detection-feasibility.md`). Sysmon, ESF, and an
+index-field dump are not started. It began as a mode of opseclint, as the
+sensor-config auditor entry below suggested, and splits into its own tool only
+if people reach for it.
+
+Each rule is `DEAD` (provably cannot fire), `LIVE`, `UNKNOWN` (only filtered
+collection could feed it) or `NOT-ANALYZED`, and `DEAD` is a floor. Against the
+pinned SigmaHQ ruleset, a stock distribution `audit.rules` leaves 49 of its 53
+auditd rules dead. Neo23x0's widely used config leaves one dead: "Suspicious
+C2 Activities" keys on `susp_activity`, which that config no longer sets.
 
 **Why this one:** it unblocks more than anything else on this page. Entry 4 below
 is this plus a scheduler, and four of the six Horizon bets — negative-space,
@@ -97,17 +109,26 @@ matter how many rules you buy?" Same purple thesis, one layer down. Counting
 rules is the coverage metric everyone uses and it is close to meaningless; this
 replaces it with a harder question.
 
-**Reuses:** the Sigma parser, `sigma_eval`'s field extraction
-(`referenced_fields` already does most of the work), the platform triple, the
-render layer, `--navigator` — all of it now reachable as a library rather than
-locked in a binary.
+**Reuses:** the Sigma parser and `sigma_eval`'s three-valued condition logic,
+the platform triple, and the render layer, all reachable as a library rather
+than locked in a binary. In practice the condition logic mattered more than
+`referenced_fields`. A rule that only *mentions* an uncollected field isn't
+dead when another branch can still fire, or when the field sits under a `not`.
+A Navigator layer of techniques whose every rule is dead is not built yet.
 
 **Evidence it's real:** opseclint's own verification numbers are exactly this
 measurement, arrived at accidentally, against its own knowledge base.
 
 **Risk:** Sysmon config semantics are genuinely nasty — include/exclude
-precedence, rule groups, `onmatch` inversion. auditd and ESF are far simpler.
-Ship Linux first.
+precedence, rule groups, `onmatch` inversion. auditd and ESF are far simpler,
+which is why Linux shipped first. auditd had its own lesson: a config's narrow
+noise filters (a `never` rule for one process) had to be reported as unmodeled
+rather than counted, or every rule on a real config read `UNKNOWN`. Sysmon's
+exclude lists will raise the same question at a larger scale.
+
+**Next for it:** Sysmon config XML. Linux `process_creation` rules fed by
+auditd execve records through a SIEM mapping (they read `NOT-ANALYZED` today).
+Then ESF, and an MCP tool.
 
 ## Queued
 
