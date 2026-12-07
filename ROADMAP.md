@@ -87,8 +87,10 @@ arrival because your sensors never populate the fields they key on.
 `opseclint --feasibility --sigma DIR --audit-rules PATH`, unreleased until the
 next version
 ([opseclint#127](https://github.com/ezekiellabs/opseclint/pull/127), design
-note in `docs/design/detection-feasibility.md`). Sysmon, ESF, and an
-index-field dump are not started. It began as a mode of opseclint, as the
+note in `docs/design/detection-feasibility.md`). Sysmon is built as
+`--sysmon-config PATH` and in review
+([opseclint#128](https://github.com/ezekiellabs/opseclint/pull/128)). ESF and
+an index-field dump are not started. It began as a mode of opseclint, as the
 sensor-config auditor entry below suggested, and splits into its own tool only
 if people reach for it.
 
@@ -97,6 +99,10 @@ collection could feed it) or `NOT-ANALYZED`, and `DEAD` is a floor. Against the
 pinned SigmaHQ ruleset, a stock distribution `audit.rules` leaves 49 of its 53
 auditd rules dead. Neo23x0's widely used config leaves one dead: "Suspicious
 C2 Activities" keys on `susp_activity`, which that config no longer sets.
+On Windows, SwiftOnSecurity's Sysmon config leaves at least 128 of 1,864
+Sysmon-fed rules dead (123 because it switches image loads and process access
+off) and Neo23x0's leaves at least 9, all by content: "DNS Query Request By
+QuickAssist.EXE" sits under both configs' `.microsoft.com` exclusion.
 
 **Why this one:** it unblocks more than anything else on this page. Entry 4 below
 is this plus a scheduler, and four of the six Horizon bets — negative-space,
@@ -119,16 +125,20 @@ A Navigator layer of techniques whose every rule is dead is not built yet.
 **Evidence it's real:** opseclint's own verification numbers are exactly this
 measurement, arrived at accidentally, against its own knowledge base.
 
-**Risk:** Sysmon config semantics are genuinely nasty — include/exclude
-precedence, rule groups, `onmatch` inversion. auditd and ESF are far simpler,
-which is why Linux shipped first. auditd had its own lesson: a config's narrow
-noise filters (a `never` rule for one process) had to be reported as unmodeled
-rather than counted, or every rule on a real config read `UNKNOWN`. Sysmon's
-exclude lists will raise the same question at a larger scale.
+**Risk:** Sysmon config semantics were the nasty part — include/exclude
+precedence, rule groups, `onmatch` inversion — and Sysmon filters on content,
+so the model has to compare filter values against rule values. It does so with
+conservative glob containment and disjointness, reads an unstated
+`groupRelation` the safe way for each use, and leaves unmentioned event types
+`UNKNOWN`, so `DEAD` stays a floor. auditd's lesson carried over: exclude rules
+with negated conditions are reported as unmodeled rather than counted. One
+assumption is stated rather than modeled: Sysmon is taken to be the only
+source of `process_creation` and `registry_*`, which the Security log can also
+feed.
 
-**Next for it:** Sysmon config XML. Linux `process_creation` rules fed by
-auditd execve records through a SIEM mapping (they read `NOT-ANALYZED` today).
-Then ESF, and an MCP tool.
+**Next for it:** land Sysmon. Linux `process_creation` rules fed by auditd
+execve records through a SIEM mapping (they read `NOT-ANALYZED` today). Then
+ESF, and an MCP tool.
 
 ## Queued
 
