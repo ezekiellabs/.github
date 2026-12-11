@@ -88,8 +88,11 @@ arrival because your sensors never populate the fields they key on.
 `--sysmon-config PATH` (design note in `docs/design/detection-feasibility.md`).
 Linux `process_creation` rules, read through an auditd execve mapping, shipped
 in 1.7.0 behind `--process-creation auditd`
-([opseclint#131](https://github.com/ezekiellabs/opseclint/pull/131)). ESF and
-an index-field dump are not started. It began as a mode of opseclint, as the
+([opseclint#131](https://github.com/ezekiellabs/opseclint/pull/131)). Building
+for 1.8: `--diff` against a saved report (which rules a config edit took
+dead, with `--ci` to gate a pull request on it), a `--navigator` layer of the
+techniques dead rules darken, and a `check_feasibility` MCP tool. ESF and an
+index-field dump are not started. It began as a mode of opseclint, as the
 sensor-config auditor entry below suggested, and splits into its own tool only
 if people reach for it.
 
@@ -119,7 +122,8 @@ the platform triple, and the render layer, all reachable as a library rather
 than locked in a binary. In practice the condition logic mattered more than
 `referenced_fields`. A rule that only *mentions* an uncollected field isn't
 dead when another branch can still fire, or when the field sits under a `not`.
-A Navigator layer of techniques whose every rule is dead is not built yet.
+A Navigator layer of techniques whose every rule is dead is being built for
+1.8.
 
 **Evidence it's real:** opseclint's own verification numbers are exactly this
 measurement, arrived at accidentally, against its own knowledge base.
@@ -135,9 +139,10 @@ assumption is stated rather than modeled: Sysmon is taken to be the only
 source of `process_creation` and `registry_*`, which the Security log can also
 feed.
 
-**Next for it:** land Sysmon. Linux `process_creation` rules fed by auditd
-execve records through a SIEM mapping (they read `NOT-ANALYZED` today). Then
-ESF, and an MCP tool.
+**Next for it:** ship drift, the layer and the MCP tool in 1.8. ESF is
+deprioritized: 67 of SigmaHQ's 69 macOS rules are `process_creation`, so a
+subscription list would move little. After that, an index-field dump as a
+sensor-agnostic input, and drift on a schedule (Queued entry 4).
 
 ## Queued
 
