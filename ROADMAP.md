@@ -86,8 +86,8 @@ arrival because your sensors never populate the fields they key on.
 **Status:** in progress. auditd and Sysmon shipped in opseclint 1.6.0 as
 `opseclint --feasibility --sigma DIR --audit-rules PATH` and
 `--sysmon-config PATH` (design note in `docs/design/detection-feasibility.md`).
-Linux `process_creation` rules, read through an auditd execve mapping, are in
-review behind `--process-creation auditd`
+Linux `process_creation` rules, read through an auditd execve mapping, shipped
+in 1.7.0 behind `--process-creation auditd`
 ([opseclint#131](https://github.com/ezekiellabs/opseclint/pull/131)). ESF and
 an index-field dump are not started. It began as a mode of opseclint, as the
 sensor-config auditor entry below suggested, and splits into its own tool only
