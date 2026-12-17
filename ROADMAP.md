@@ -36,7 +36,9 @@ detections that would fire, with a 0–100 detectability score. Linux/auditd,
 Windows/Sysmon, macOS/Endpoint Security. Ingests recorded telemetry to check
 prediction against what a sensor really logged.
 
-Remaining work is tracked in [its issues](https://github.com/ezekiellabs/opseclint/issues).
+Known gaps are listed under
+[Next in its README](https://github.com/ezekiellabs/opseclint#next); bugs and
+coverage requests go in [its issues](https://github.com/ezekiellabs/opseclint/issues).
 
 ### `opseclint-core` — the knowledge base and evaluator, as a library
 
