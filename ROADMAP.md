@@ -150,7 +150,7 @@ sensor-agnostic input, and drift on a schedule (Queued entry 4).
 
 Ordered by what unblocks the most, then by conviction. Detection feasibility
 used to head this list and now sits under Next; what remains is ordered behind
-it. None started.
+it. Entry 3 is in review as an opseclint flag; the rest are not started.
 
 ### 1. `sigmalint` — static analysis for detection content
 
@@ -194,6 +194,16 @@ hits in the benign corpus.
 mostly wiring parts that exist. Solves a real triage annoyance ("why did this
 fire?"). Small enough that it should ship as an **opseclint flag first**, and
 only become its own tool if people actually reach for it.
+
+**Status:** in review as `opseclint --explain RULE.yml`
+([opseclint#145](https://github.com/ezekiellabs/opseclint/pull/145)), with an
+`explain_sigma_rule` MCP tool. It lists each way a rule's condition can fire,
+which fields each way needs that a command line cannot carry, and an example
+command line the evaluator confirms fires (1,299 of 1,942 ways across the
+pinned ruleset's Linux, macOS and Windows `process_creation` rules). Then it
+runs the rule against the knowledge base's attack commands and a benign corpus,
+built in or your own (`--benign FILE`); `--ci` fails on a benign hit. That
+last flag is a first step toward entry 2's regression harness.
 
 ### 4. Visibility drift monitor
 
