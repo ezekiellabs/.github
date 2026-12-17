@@ -374,6 +374,15 @@ and the number moves when reality does. The failure mode is an index that
 becomes marketing, and the guard against it is publishing the code and the
 inputs alongside the result, every time.
 
+**Status:** the harness is built and in review
+([opseclint#144](https://github.com/ezekiellabs/opseclint/pull/144)).
+`scripts/ezekiel-index.sh` scores pinned public Sysmon and auditd configs
+against a pinned SigmaHQ ruleset and ATT&CK Enterprise 20.1, per technique,
+as a range from techniques with a rule that can fire to those that might, plus
+the share provably dark. Every result carries its inputs and re-runs exactly
+with `--from`. A monthly workflow computes it as a build artifact. No result
+has been published yet.
+
 ## Considered, ranked low
 
 Kept here so they do not get re-proposed without the reasoning.
