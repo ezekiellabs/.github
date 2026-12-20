@@ -150,7 +150,7 @@ sensor-agnostic input, and drift on a schedule (Queued entry 4).
 
 Ordered by what unblocks the most, then by conviction. Detection feasibility
 used to head this list and now sits under Next; what remains is ordered behind
-it. Entry 3 is in review as an opseclint flag; the rest are not started.
+it. Entry 3 shipped in opseclint 1.9.0 as a flag; the rest are not started.
 
 ### 1. `sigmalint` — static analysis for detection content
 
@@ -195,7 +195,7 @@ mostly wiring parts that exist. Solves a real triage annoyance ("why did this
 fire?"). Small enough that it should ship as an **opseclint flag first**, and
 only become its own tool if people actually reach for it.
 
-**Status:** in review as `opseclint --explain RULE.yml`
+**Status:** shipped in opseclint 1.9.0 as `opseclint --explain RULE.yml`
 ([opseclint#145](https://github.com/ezekiellabs/opseclint/pull/145)), with an
 `explain_sigma_rule` MCP tool. It lists each way a rule's condition can fire,
 which fields each way needs that a command line cannot carry, and an example
@@ -384,8 +384,9 @@ and the number moves when reality does. The failure mode is an index that
 becomes marketing, and the guard against it is publishing the code and the
 inputs alongside the result, every time.
 
-**Status:** the harness is built and in review
+**Status:** the harness shipped in opseclint 1.8.1
 ([opseclint#144](https://github.com/ezekiellabs/opseclint/pull/144)).
+The monthly run starts on 2027-01-01.
 `scripts/ezekiel-index.sh` scores pinned public Sysmon and auditd configs
 against a pinned SigmaHQ ruleset and ATT&CK Enterprise 20.1, per technique,
 as a range from techniques with a rule that can fire to those that might, plus
