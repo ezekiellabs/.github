@@ -1,0 +1,7 @@
+# Built output and the pages scripts/prepare.sh copies in at build time.
+/site/
+/.cache/
+/docs/about/
+/docs/assets/
+/docs/opseclint/reference/
+/docs/opseclint/demo.svg
