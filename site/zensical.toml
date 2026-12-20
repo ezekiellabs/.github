@@ -1,0 +1,115 @@
+# Ezekiel Labs docs site: https://ezekiellabs.g3rt.com
+#
+# Build:  scripts/prepare.sh <path-to-opseclint-checkout> && zensical build --strict
+# Some pages are copied in at build time by scripts/prepare.sh (the org's
+# ROADMAP/GOVERNANCE/etc. from this repo's root, and opseclint's design notes
+# from its repo). They are gitignored; edit them at their source.
+
+[project]
+site_name = "Ezekiel Labs"
+site_description = "Docs and user guides for Ezekiel Labs' open-source red, blue and purple team tooling."
+site_url = "https://ezekiellabs.g3rt.com/"
+repo_url = "https://github.com/ezekiellabs"
+repo_name = "ezekiellabs"
+edit_uri = ""
+copyright = "MIT licensed · Ezekiel Labs"
+
+nav = [
+  { "Home" = "index.md" },
+  { "opseclint" = [
+    "opseclint/index.md",
+    "opseclint/install.md",
+    "opseclint/usage.md",
+    "opseclint/telemetry.md",
+    "opseclint/sigma.md",
+    "opseclint/regression.md",
+    "opseclint/coverage.md",
+    "opseclint/feasibility.md",
+    "opseclint/outputs.md",
+    "opseclint/ci.md",
+    "opseclint/scoring.md",
+    "opseclint/library-and-agents.md",
+    { "Reference" = [
+      { "Overview" = "opseclint/reference/index.md" },
+      { "The match schema" = "opseclint/reference/match-schema.md" },
+      { "Telemetry ingest" = "opseclint/reference/telemetry-ingest.md" },
+      { "Rule-logic evaluator" = "opseclint/reference/rule-logic-evaluator.md" },
+      { "Detection feasibility" = "opseclint/reference/detection-feasibility.md" },
+      { "Regression tests" = "opseclint/reference/regression.md" },
+      { "The Ezekiel Index" = "opseclint/reference/ezekiel-index.md" },
+    ] },
+  ] },
+  { "Project" = [
+    "about/roadmap.md",
+    "about/governance.md",
+    "about/contributing.md",
+    "about/security.md",
+    "about/support.md",
+    "about/code-of-conduct.md",
+  ] },
+]
+
+extra_css = ["stylesheets/extra.css"]
+
+[project.theme]
+language = "en"
+logo = "assets/owl.svg"
+favicon = "assets/favicon.svg"
+features = [
+  "content.code.copy",
+  "content.code.annotate",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/ezekiellabs"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
