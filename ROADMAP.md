@@ -150,7 +150,8 @@ sensor-agnostic input, and drift on a schedule (Queued entry 4).
 
 Ordered by what unblocks the most, then by conviction. Detection feasibility
 used to head this list and now sits under Next; what remains is ordered behind
-it. Entry 3 shipped in opseclint 1.9.0 as a flag; the rest are not started.
+it. Entry 3 shipped in opseclint 1.9.0 as a flag; entry 2 is in review as a flag;
+the rest are not started.
 
 ### 1. `sigmalint` — static analysis for detection content
 
@@ -184,6 +185,17 @@ recurring use rather than a one-off report.
 
 **Risk:** the corpus is the product. A thin corpus makes a harness that passes
 everything.
+
+**Status:** in review as `opseclint --regression --sigma DIR --cases DIR`
+([opseclint#149](https://github.com/ezekiellabs/opseclint/pull/149)), named
+after SigmaHQ's own regression tests. Each rule gets a YAML case file of
+`match:` and `nomatch:` command lines; every rule also runs against the benign
+corpus and the knowledge base's attack commands. Verdicts are pass, fail and
+undecided (a field a command line cannot carry), and undecided does not fail
+`--ci`. `--init` seeds case files from `--explain`'s confirmed examples (1,032
+of 2,686 pinned rules), and `--baseline REPORT.json` reports what stopped or
+started firing since an earlier run. The risk above stands: the seeded corpus
+is a floor, not a test suite.
 
 ### 3. "Explain this rule" — trigger shapes and false-positive surface
 
