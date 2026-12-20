@@ -28,7 +28,7 @@ A composite action downloads a released binary and analyzes a path (Linux
 runners):
 
 ```yaml
-- uses: ezekiellabs/opseclint@v1.9.0
+- uses: ezekiellabs/opseclint@v1
   with:
     path: examples/
     platform: linux-auditd        # or windows-sysmon | macos-es
@@ -40,9 +40,10 @@ runners):
     sarif_file: opseclint.sarif
 ```
 
-The inputs are defined in
+`@v1` follows the latest 1.x release. For a reproducible run, pin a full tag
+such as `@v1.9.0` and set `version:` to the same tag, since `version` (the
+binary the action downloads) defaults to `latest`. The inputs are defined in
 [`action.yml`](https://github.com/ezekiellabs/opseclint/blob/main/action.yml).
-Pin to a release tag.
 
 ## Code scanning
 
