@@ -150,7 +150,7 @@ sensor-agnostic input, and drift on a schedule (Queued entry 4).
 
 Ordered by what unblocks the most, then by conviction. Detection feasibility
 used to head this list and now sits under Next; what remains is ordered behind
-it. Entry 3 shipped in opseclint 1.9.0 as a flag; entry 2 is in review as a flag;
+it. Entry 3 shipped in opseclint 1.9.0 and entry 2 in 1.10.0, both as flags;
 the rest are not started.
 
 ### 1. `sigmalint` — static analysis for detection content
@@ -186,7 +186,7 @@ recurring use rather than a one-off report.
 **Risk:** the corpus is the product. A thin corpus makes a harness that passes
 everything.
 
-**Status:** in review as `opseclint --regression --sigma DIR --cases DIR`
+**Status:** shipped in opseclint 1.10.0 as `opseclint --regression --sigma DIR --cases DIR`
 ([opseclint#149](https://github.com/ezekiellabs/opseclint/pull/149)), named
 after SigmaHQ's own regression tests. Each rule gets a YAML case file of
 `match:` and `nomatch:` command lines; every rule also runs against the benign
