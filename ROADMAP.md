@@ -93,8 +93,11 @@ in 1.7.0 behind `--process-creation auditd`
 ([opseclint#131](https://github.com/ezekiellabs/opseclint/pull/131)). Shipped
 in 1.8.0: `--diff` against a saved report (which rules a config edit took
 dead, with `--ci` to gate a pull request on it), a `--navigator` layer of the
-techniques dead rules darken, and a `check_feasibility` MCP tool. ESF and an
-index-field dump are not started. It began as a mode of opseclint, as the
+techniques dead rules darken, and a `check_feasibility` MCP tool. The
+index-field dump is in review as `--siem-fields PATH --siem-scope SCOPE`
+([opseclint#155](https://github.com/ezekiellabs/opseclint/pull/155)): an
+Elastic mapping or Splunk `fieldsummary` export in place of a sensor config,
+with a rule `DEAD` when a field it needs was never indexed. ESF is not started. It began as a mode of opseclint, as the
 sensor-config auditor entry below suggested, and splits into its own tool only
 if people reach for it.
 
@@ -143,8 +146,8 @@ feed.
 
 **Next for it:** drift, the layer and the MCP tool shipped in 1.8.0. ESF is
 deprioritized: 67 of SigmaHQ's 69 macOS rules are `process_creation`, so a
-subscription list would move little. After that, an index-field dump as a
-sensor-agnostic input, and drift on a schedule (Queued entry 4).
+subscription list would move little. The index-field dump is in review
+(opseclint#155). After that, drift on a schedule (Queued entry 4).
 
 ## Queued
 
