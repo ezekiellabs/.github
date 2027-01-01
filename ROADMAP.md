@@ -153,8 +153,8 @@ subscription list would move little. The index-field dump is in review
 
 Ordered by what unblocks the most, then by conviction. Detection feasibility
 used to head this list and now sits under Next; what remains is ordered behind
-it. Entry 3 shipped in opseclint 1.9.0 and entry 2 in 1.10.0, both as flags;
-the rest are not started.
+it. Entry 3 shipped in opseclint 1.9.0 and entry 2 in 1.10.0, both as flags,
+and entry 1 is in review as one; the rest are not started.
 
 ### 1. `sigmalint` — static analysis for detection content
 
@@ -173,6 +173,17 @@ This is the blue-team counterpart to opseclint's red lean, which makes "purple
 by default" structural rather than a slogan.
 
 **Reuses:** `sigma_eval`'s parser and field extraction, wholesale.
+
+**Status:** in review as `opseclint --lint PATH`
+([opseclint#161](https://github.com/ezekiellabs/opseclint/pull/161)), a flag
+first like entries 2 and 3, and not under this name: an unrelated PyPI project
+already installs a `sigmalint` command. It finds rules and branches that can
+never fire, filters that do nothing, near-unconditional matches, and rules
+another rule duplicates or covers, by comparing what conditions match. Sigma
+2.1.0 deprecates no modifiers, so that check became unknown modifiers and
+pre-correlation syntax. On the pinned SigmaHQ `rules` it finds no errors, one
+unreachable branch and 30 covered rules in 3,141. It complements `sigma check`
+rather than replacing it.
 
 ### 2. Detection regression harness — CI for detection content
 
