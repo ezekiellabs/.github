@@ -93,13 +93,13 @@ in 1.7.0 behind `--process-creation auditd`
 ([opseclint#131](https://github.com/ezekiellabs/opseclint/pull/131)). Shipped
 in 1.8.0: `--diff` against a saved report (which rules a config edit took
 dead, with `--ci` to gate a pull request on it), a `--navigator` layer of the
-techniques dead rules darken, and a `check_feasibility` MCP tool. The
-index-field dump is in review as `--siem-fields PATH --siem-scope SCOPE`
-([opseclint#155](https://github.com/ezekiellabs/opseclint/pull/155)): an
+techniques dead rules darken, and a `check_feasibility` MCP tool. Shipped in
+1.11.0: the index-field dump, as `--siem-fields PATH --siem-scope SCOPE`
+([opseclint#155](https://github.com/ezekiellabs/opseclint/pull/155)), an
 Elastic mapping or Splunk `fieldsummary` export in place of a sensor config,
-with a rule `DEAD` when a field it needs was never indexed. ESF is not started. It began as a mode of opseclint, as the
-sensor-config auditor entry below suggested, and splits into its own tool only
-if people reach for it.
+with a rule `DEAD` when a field it needs was never indexed. ESF is not started.
+It began as a mode of opseclint, as the sensor-config auditor entry below
+suggested, and splits into its own tool only if people reach for it.
 
 Each rule is `DEAD` (provably cannot fire), `LIVE`, `UNKNOWN` (only filtered
 collection could feed it) or `NOT-ANALYZED`, and `DEAD` is a floor. Against the
@@ -144,10 +144,10 @@ assumption is stated rather than modeled: Sysmon is taken to be the only
 source of `process_creation` and `registry_*`, which the Security log can also
 feed.
 
-**Next for it:** drift, the layer and the MCP tool shipped in 1.8.0. ESF is
-deprioritized: 67 of SigmaHQ's 69 macOS rules are `process_creation`, so a
-subscription list would move little. The index-field dump is in review
-(opseclint#155). After that, drift on a schedule (Queued entry 4).
+**Next for it:** drift, the layer and the MCP tool shipped in 1.8.0, and the
+index-field dump in 1.11.0. What follows is drift on a schedule (Queued entry
+4). ESF is deprioritized: 67 of SigmaHQ's 69 macOS rules are
+`process_creation`, so a subscription list would move little.
 
 ## Queued
 

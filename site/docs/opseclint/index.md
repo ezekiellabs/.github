@@ -47,7 +47,7 @@ summary  loudest action: CRITICAL (82)
 | Use a real SigmaHQ ruleset, test or explain one rule | [Sigma rules](sigma.md) |
 | Put a ruleset under test | [Regression tests](regression.md) |
 | Find blind spots in a playbook | [Coverage gaps and diffs](coverage.md) |
-| Find rules a sensor config can never feed | [Detection feasibility](feasibility.md) |
+| Find rules a sensor config or SIEM index can never feed | [Detection feasibility](feasibility.md) |
 | Get JSON, SARIF, Navigator layers, EDR mappings | [Output formats](outputs.md) |
 | Gate a pipeline on it | [CI and GitHub](ci.md) |
 | Understand the score | [Score and internals](scoring.md) |

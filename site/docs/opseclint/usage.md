@@ -99,5 +99,5 @@ opseclint examples/macos-postex.sh    --platform macos-es        # keychain, Gat
 | Does my ruleset still behave after an edit? | `--regression` → [Regression tests](regression.md) |
 | Which actions does no rule catch? | `--coverage-gaps` → [Coverage](coverage.md) |
 | Did this change make me louder, or close gaps? | `--diff baseline.json` → [Coverage](coverage.md#coverage-diff-diff) |
-| Which rules can never fire on this sensor config? | `--feasibility` → [Feasibility](feasibility.md) |
+| Which rules can never fire on this sensor config or SIEM field list? | `--feasibility` → [Feasibility](feasibility.md) |
 | Do the knowledge base's Sigma claims hold? | `--sigma ./sigma --verify-detections --platform windows` |

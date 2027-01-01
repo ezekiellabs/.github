@@ -3,7 +3,8 @@
 The question one layer down from "what would a defender see?": given a ruleset
 and the host's **actual sensor configuration** (auditd or Sysmon), which rules
 are **dead on arrival** because the sensor never produces the records they key
-on?
+on? With no config to hand, a [field list from your SIEM](#siem-field-lists)
+answers it too.
 
 ## auditd
 
@@ -82,6 +83,55 @@ include-only event type is `DEAD` for a rule when no include rule can match
 what the rule searches for, and an exclude rule kills a rule only when it drops
 *everything* the rule searches for. Negated conditions never prove anything,
 and event types the config does not mention read `UNKNOWN`.
+
+## SIEM field lists
+
+No sensor config to hand, or several sensors feeding one index? Use the field
+list the SIEM itself reports, and say which rules it describes. This needs
+opseclint 1.11.0 or later.
+
+```console
+$ printf 'Image\nCommandLine\n' > fields.txt
+$ opseclint --feasibility --sigma sigma/rules --siem-fields fields.txt --siem-scope windows/process_creation
+At least 242 of 1183 in-scope rule(s) can never fire with this field list.
+  DEAD 242  LIVE 941  UNKNOWN 0
+
+DEAD · provably cannot fire — a field the list never shows
+   173  field `ParentImage` is not in the field list (also tried: process.parent.executable, parent_process_path, parent_process_exec)
+```
+
+That list is deliberately thin. `--siem-fields` reads any of these, and can be
+repeated to combine them:
+
+| Source | How to get it |
+| ------ | ------------- |
+| Elasticsearch | the JSON from an index's `_mapping` or `_field_caps` endpoint |
+| Splunk | a search ending in `fieldsummary`, exported as CSV or JSON |
+| Anything else | a text file with one field name per line |
+
+`--siem-scope` is `PRODUCT[/CATEGORY[/SERVICE]]`, comma-separated, for one
+product at a time. Rules outside it are `NOT-ANALYZED`.
+
+Here `DEAD` means every way the rule can fire needs a field that is not in the
+list. That is a claim about the data the list came from, and `fieldsummary`
+covers only the time window you searched.
+
+`LIVE` is weaker here than for a sensor config: it means the fields are in the
+list, not that the events were collected. An Elasticsearch mapping or index
+template can declare a field that no document has ever carried.
+
+Names match without regard to case, in full or by their last dotted segment
+(`winlog.event_data.Image` carries `Image`), and through built-in ECS and
+Splunk CIM names. A field your SIEM renames some other way reads as missing, so
+each `DEAD` lists every name tried. Add your own with a YAML map:
+
+```yaml
+# map.yml, passed as --siem-field-map map.yml
+Image: proc_path
+```
+
+`--diff`, `--navigator`, `--json` and `--ci` work as they do for a sensor
+config.
 
 ## Did a config change take anything dark? (`--diff`)
 
