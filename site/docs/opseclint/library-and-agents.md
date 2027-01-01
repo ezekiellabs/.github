@@ -55,7 +55,7 @@ For Claude Code, that is `claude mcp add opseclint -- opseclint-mcp`.
 | `lookup_technique` | What the knowledge base models for an ATT&CK technique |
 | `evaluate_sigma_rule` | Run a Sigma rule against a command |
 | `explain_sigma_rule` | The [`--explain`](sigma.md#explain-a-rule-explain) analysis, with your benign commands passed inline |
-| `check_feasibility` | The [`--feasibility`](feasibility.md) analysis: an auditd or Sysmon config plus Sigma rules in, `dead` / `live` / `unknown` / `not_analyzed` out |
+| `check_feasibility` | The [`--feasibility`](feasibility.md) analysis: an auditd config, a Sysmon config or a SIEM field list plus Sigma rules in, `dead` / `live` / `unknown` / `not_analyzed` out |
 | `describe_coverage` | What is and isn't modeled, so "nothing matched" can be told apart from "not modeled" |
 
 It speaks stdio, makes no network calls, and reads no files: rules and configs
