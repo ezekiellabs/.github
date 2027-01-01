@@ -113,9 +113,12 @@ repeated to combine them:
 product at a time. Rules outside it are `NOT-ANALYZED`.
 
 Here `DEAD` means every way the rule can fire needs a field that is not in the
-list. That is a claim about the data the list came from: an Elastic mapping
-gains a field only once a document carries it, and `fieldsummary` covers only
-the time window you searched.
+list. That is a claim about the data the list came from, and `fieldsummary`
+covers only the time window you searched.
+
+`LIVE` is weaker here than for a sensor config: it means the fields are in the
+list, not that the events were collected. An Elasticsearch mapping or index
+template can declare a field that no document has ever carried.
 
 Names match without regard to case, in full or by their last dotted segment
 (`winlog.event_data.Image` carries `Image`), and through built-in ECS and
